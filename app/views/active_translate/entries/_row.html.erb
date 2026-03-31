@@ -1,0 +1,25 @@
+<tr id="<%= dom_id(entry) %>">
+  <td class="px-6 py-4 text-sm">
+    <div class="font-medium text-gray-900"><%= entry.original_text %></div>
+    <div class="text-xs text-gray-400 mt-1"><%= entry.context_path %></div>
+  </td>
+  <td class="px-6 py-4 text-sm">
+    <%= turbo_frame_tag dom_id(entry, :edit) do %>
+      <div class="flex items-center justify-between group">
+        <span class="text-gray-700 italic"><%= entry.translated_text || "Missing translation..." %></span>
+        <%= link_to edit_entry_path(entry), class: "opacity-0 group-hover:opacity-100 text-indigo-600 font-medium ml-4 transition" do %>
+          Edit
+        <% end %>
+      </div>
+    <% end %>
+  </td>
+  <td class="px-6 py-4 text-sm">
+    <% if entry.verified? %>
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Verified</span>
+    <% elsif entry.ignored? %>
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">Ignored</span>
+    <% else %>
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">AI Draft</span>
+    <% end %>
+  </td>
+</tr>

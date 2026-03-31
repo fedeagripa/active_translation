@@ -1,0 +1,33 @@
+at-t {
+  position: relative;
+  display: inline-block;
+}
+
+at-t .at-controls {
+  display: none;
+  position: absolute;
+  top: -20px;
+  left: 0;
+  background: #333;
+  border-radius: 4px;
+  padding: 2px 5px;
+  z-index: 9999;
+  white-space: nowrap;
+}
+
+at-t:hover .at-controls {
+  display: flex;
+  gap: 5px;
+}
+
+at-t .at-controls button {
+  font-size: 10px;
+  color: white;
+  background: transparent;
+  border: 1px solid #666;
+  cursor: pointer;
+}
+
+at-t .at-controls button:hover {
+  background: #555;
+}

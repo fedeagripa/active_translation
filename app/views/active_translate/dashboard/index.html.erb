@@ -1,0 +1,31 @@
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+  <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+    <p class="text-sm font-medium text-gray-500 uppercase">Total Strings</p>
+    <p class="text-3xl font-bold"><%= @entries.count %></p>
+  </div>
+  <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+    <p class="text-sm font-medium text-gray-500 uppercase">Pending Review</p>
+    <p class="text-3xl font-bold text-orange-500"><%= @entries.pending.count %></p>
+  </div>
+  <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+    <p class="text-sm font-medium text-gray-500 uppercase">Verified</p>
+    <p class="text-3xl font-bold text-green-500"><%= @entries.where(verified: true).count %></p>
+  </div>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+  <table class="min-w-full divide-y divide-gray-200">
+    <thead class="bg-gray-50">
+      <tr>
+        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase">Source Text</th>
+        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase">Translation</th>
+        <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase">Status</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-200">
+      <% @entries.each do |entry| %>
+        <%= render "active_translate/entries/row", entry: entry %>
+      <% end %>
+    </tbody>
+  </table>
+</div>

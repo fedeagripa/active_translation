@@ -1,0 +1,15 @@
+<at-t id="at_<%= entry.key %>" 
+      class="<%= 'at-unverified' unless entry.verified? %>"
+      data-controller="at-node"
+      data-at-node-key-value="<%= entry.key %>"
+      data-at-node-original-value="<%= entry.original_text %>">
+  
+  <%= entry.translated_text || entry.original_text %>
+
+  <% if Rails.env.development? %>
+    <span class="at-controls" style="display:none;">
+      <button data-action="click->at-node#verify">✓</button>
+      <button data-action="click->at-node#ignore">✕</button>
+    </span>
+  <% end %>
+</at-t>

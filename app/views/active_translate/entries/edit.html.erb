@@ -1,0 +1,8 @@
+<%= turbo_frame_tag dom_id(@entry, :edit) do %>
+  <%= form_with(model: @entry, url: entry_path(@entry), class: "flex items-center gap-2") do |f| %>
+    <%= f.text_field :translated_text, class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border" %>
+    <%= f.hidden_field :verified, value: true %>
+    <button type="submit" class="bg-indigo-600 text-white px-3 py-1.5 rounded-md text-sm font-bold shadow-sm hover:bg-indigo-700">Save</button>
+    <%= link_to "Cancel", entry_path(@entry), class: "text-gray-500 text-sm" %>
+  <% end %>
+<% end %>
