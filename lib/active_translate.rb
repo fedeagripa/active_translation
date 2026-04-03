@@ -3,6 +3,20 @@ require "active_translate/engine"
 require "active_translate/configuration"
 
 module ActiveTranslate
+  @snapshot = {}
+
+  def self.load_snapshot(data)
+    @snapshot = data.with_indifferent_access
+  end
+
+  def self.lookup(key, locale)
+    @snapshot.dig(locale, key)
+  end
+
+  def self.production_mode?
+    !Rails.env.development? && @snapshot.any?
+  end
+
   class << self
     attr_accessor :configuration
 

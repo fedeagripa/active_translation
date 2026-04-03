@@ -1,0 +1,22 @@
+/* When the inspector is active, we highlight the at-t tags */
+body.at-heatmap-active at-t {
+  cursor: pointer;
+  outline: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+body.at-heatmap-active at-t.at-unverified {
+  background-color: rgba(245, 158, 11, 0.1); /* Soft Orange */
+  outline-color: rgba(245, 158, 11, 0.4);
+}
+
+body.at-heatmap-active at-t.at-verified {
+  background-color: rgba(16, 185, 129, 0.1); /* Soft Green */
+  outline-color: rgba(16, 185, 129, 0.4);
+}
+
+body.at-heatmap-active at-t:hover {
+  outline-width: 3px;
+  background-color: rgba(79, 70, 229, 0.2) !important;
+  outline-color: #4f46e5 !important;
+}

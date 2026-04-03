@@ -11,6 +11,16 @@ export default class extends Controller {
     this.registerMissing()
   }
 
+  click(event) {
+    if (!document.body.classList.contains("at-heatmap-active")) return
+
+    event.preventDefault()
+    
+    // Trigger a Turbo visit to the edit path, targeting the local frame
+    const editUrl = `/active_translate/entries/${this.keyValue}/edit`
+    this.element.src = editUrl // If using turbo-frame auto-loading
+  }
+
   async registerMissing() {
     // Only register if it hasn't been translated/verified yet
     // You can add logic here to check if it's already "verified" via a class

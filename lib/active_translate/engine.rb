@@ -7,5 +7,10 @@ module ActiveTranslate
         include ActiveTranslate::AtHelper
       end
     end
+
+    initializer "active_translate.load_cache" do
+      cache_path = Rails.root.join("config", "active_translate_cache.rb")
+      load cache_path if File.exist?(cache_path)
+    end
   end
 end
