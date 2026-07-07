@@ -1,21 +1,24 @@
 module ActiveTranslate
   class EntriesController < ActionController::Base
-    skip_before_action :verify_authenticity_token # If used as an internal API
+    skip_before_action :verify_authenticity_token
 
     def create
       requested_locale = params[:locale]&.to_sym
-  
-      # Only proceed if the language is in our config
+
       if ActiveTranslate.config.supported_locales.include?(requested_locale)
         entry = Entry.find_or_create_by!(key: params[:key], locale: requested_locale) do |e|
           e.original_text = params[:text]
           e.context_path = params[:path]
         end
-        
+
         TranslateJob.perform_later(entry.id) if entry.translated_text.blank?
       end
 
       head :ok
+    end
+
+    def edit
+      @entry = Entry.find(params[:id])
     end
 
     def update
@@ -34,12 +37,14 @@ module ActiveTranslate
     end
 
     def verify
-      Entry.find_by(key: params[:id]).update(verified: true)
+      entry = Entry.find_by(key: params[:id])
+      entry&.update(verified: true)
       head :ok
     end
 
     def ignore
-      Entry.find_by(key: params[:id]).update(ignored: true)
+      entry = Entry.find_by(key: params[:id])
+      entry&.update(ignored: true)
       head :ok
     end
 

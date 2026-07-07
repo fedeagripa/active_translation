@@ -8,12 +8,12 @@ module ActiveTranslate
       if ActiveTranslate.production_mode?
         return ActiveTranslate.lookup(key, locale) || text
       end
-      
+
       # 2. Development Path: Live Heatmap & AI Discovery
-      content_tag("at-t", text, 
+      content_tag("at-t", text,
         id: "at_#{key}",
         class: "at-node", # Add logic here to check 'verified' status for CSS colors
-        data: { 
+        data: {
           controller: "at-node",
           at_node_key_value: key,
           at_node_original_value: text,

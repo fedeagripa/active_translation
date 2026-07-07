@@ -6,7 +6,7 @@ module ActiveTranslate
       processed_source = source.gsub(TEXT_REGEX) do |match|
         content = $2.strip
         # Heuristic: must contain letters, not look like CSS/JS
-        if content =~ /[a-zA-Z]/ && !content.include?('{')
+        if content =~ /[a-zA-Z]/ && !content.include?("{")
           "#{$1}<%= at(#{content.inspect}, path: '#{template.short_identifier}') %>"
         else
           match

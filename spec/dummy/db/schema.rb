@@ -21,7 +21,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_03_30_234626) do
     t.boolean "ignored", default: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["ignored"], name: "index_active_translate_entries_on_ignored"
-    t.index ["key", "locale"], name: "index_active_translate_entries_on_key_and_locale", unique: true
+    t.index [ "ignored" ], name: "index_active_translate_entries_on_ignored"
+    t.index [ "key", "locale" ], name: "index_active_translate_entries_on_key_and_locale", unique: true
   end
 end

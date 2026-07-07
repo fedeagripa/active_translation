@@ -58,7 +58,13 @@ end
 1. Writing Views
 Just write your views as standard HTML. The TemplateHandler handles the rest.
 
-TODO: ADD EXAMPLE VIEWS AND TAGS
+```erb
+<!-- app/views/welcome/index.html.erb -->
+<h1>Welcome to our app</h1>
+<p>This text will be automatically captured for translation.</p>
+```
+
+The `<%= at(...) %>` wrapper is injected at render time — your source stays clean.
 
 2. Development Mode
 As you browse your app, the Stimulus Controller detects new strings and sends them to the TranslateJob. Seconds later, you'll see the English text "flip" to the target language via Turbo Streams.
@@ -73,7 +79,8 @@ bundle exec rake active_translate:freeze
 ```
 
 ## Contributing
-Contribution directions go here.
+
+Bug reports and pull requests are welcome at [https://github.com/fagripa/active_translate](https://github.com/fagripa/active_translate).
 
 ## License
 The gem is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT).
