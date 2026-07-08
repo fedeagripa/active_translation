@@ -10,6 +10,8 @@ Rails Engine gem (`>= 8.0.2.1`) for AI-powered I18n built on a **Capture → Tra
 
 **Majestic Monolith** — strict environment separation ensures production performance. In development the engine is fully active (DB, background workers, live JS), while in production the database and JavaScript listeners completely disappear — replaced by a memory-mapped hash snapshot for O(1) lookups with 0ms DB overhead.
 
+**Clean Code** — one file, one responsibility. Stimulus controllers live in their own files (`at_node_controller.js`, `at_inspector_controller.js`) and are imported by `application.js`. Never inline controller classes inside `application.js` — that breaks discoverability, testability, and diff history. If a file has a single export, use `export default`.
+
 ## Commands
 
 | Command | Action |
@@ -25,7 +27,7 @@ No test command exists yet (`spec/` has only a dummy Rails app, no `spec_helper.
 ### Discovery & Capture (Development)
 
 - **Runtime Interception** — `lib/active_translate/template_handler.rb` acts as a runtime lexer on ERB templates. It automatically identifies raw user-facing strings within text nodes during page rendering and safely wraps them in `<%= at(…) %>` — completely invisible in source files.
-- **Client-Side Registration** — `app/javascript/controllers/at_node_controller.js` uses a Stimulus `connect` lifecycle hook to register newly discovered string tokens with the Rails backend via lightweight POST requests, enabling dynamic discovery of strings the handler captured.
+- **Client-Side Registration** — `app/javascript/active_translate/at_node_controller.js` uses a Stimulus `connect` lifecycle hook to register newly discovered string tokens with the Rails backend via lightweight POST requests, enabling dynamic discovery of strings the handler captured.
 
 ### Translation Pipeline
 
@@ -53,7 +55,7 @@ While the heatmap is active, clicking any text directly in the layout opens an i
 
 - `app/helpers/active_translate/at_helper.rb` — `at()` helper: in prod returns `lookup(key, locale) || text`; in dev renders `<at-t>` custom element with Stimulus data attrs
 - `app/models/active_translate/entry.rb` — model with `translate_via_ai!` + Turbo Stream broadcast; **`Entry.generate_key_for(text)` is called but not yet defined**
-- `app/javascript/controllers/at_inspector_controller.js` — Stimulus: toggles heatmap CSS class on `<body>`
+- `app/javascript/active_translate/at_inspector_controller.js` — Stimulus: toggles heatmap CSS class on `<body>`
 - `config/routes.rb` — `resources :entries` (only create) with member `verify`/`ignore`; `root` → dashboard
 - `db/migrate/...` — `active_translate_entries` table: `key`+(sha1), `locale`, `original_text`, `translated_text`, `context_path`, `verified`, `ignored`
 

@@ -24,6 +24,15 @@ module ActiveTranslate
         end
       end
 
+      def register_controllers
+        index_path = Rails.root.join("app/javascript/controllers/index.js")
+        return unless File.exist?(index_path)
+
+        append_to_file index_path do
+          %(\nimport { registerActiveTranslate } from "active_translate"\nregisterActiveTranslate(application)\n)
+        end
+      end
+
       def run_migrations
         rake "active_translate:install:migrations"
       end
