@@ -1,20 +1,5 @@
 # ActiveTranslate — TODO
 
-## 🚀 DHH Priority Board — Ship Block
-
-| # | Priority | What | Why |
-|---|---|---|---|
-| 1 | 🔴 **Now** | Wire `ruby-openai` in `AiAdapter` | The gem's central promise is broken without it. Everything else is scaffolding. |
-| 2 | 🔴 **Now** | Fix CSRF scoping — only skip for `create` | Security issue. Non-negotiable before anyone can use this. |
-| 3 | 🟡 **Next** | Delete `translate_via_ai!`, keep `TranslateJob` | Two code paths doing the same thing is tech debt on day one. |
-| 4 | 🟡 **Next** | Create `ApplicationController` for engine | Engine convention. Shared CSRF policy, error handling, rescue_from. |
-| 5 | 🟡 **Next** | Atomic snapshot write + rescue on `load` | Prevents a production outage on first deploy. |
-| 6 | 🟡 **Next** | Remove inline `style="display:none"` from `_text_node.html.erb` | Bug fix. Controls are permanently invisible. |
-| 7 | 🔵 **Soon** | Write one integration test (render → POST → job → broadcast) | Validates the 80% case, enables confident refactoring. |
-| 8 | 🔵 **Soon** | Everything below in Tier 3 → Tier 4 | Iterate after ship block is cleared. |
-
----
-
 ## 🟡 Tier 3 — Robustness & Production Readiness
 
 ### Test suite

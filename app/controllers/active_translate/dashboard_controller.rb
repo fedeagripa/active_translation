@@ -1,5 +1,5 @@
 module ActiveTranslate
-  class DashboardController < ActionController::Base
+  class DashboardController < ApplicationController
     def index
       @entries = Entry.all
     end

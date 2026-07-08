@@ -10,7 +10,13 @@ module ActiveTranslate
 
     initializer "active_translate.load_cache" do
       cache_path = Rails.root.join("config", "active_translate_cache.rb")
-      load cache_path if File.exist?(cache_path)
+      if File.exist?(cache_path)
+        begin
+          load cache_path
+        rescue => e
+          Rails.logger.warn("[ActiveTranslate] Failed to load cache: #{e.message}")
+        end
+      end
     end
 
     initializer "active_translate.importmap" do |app|

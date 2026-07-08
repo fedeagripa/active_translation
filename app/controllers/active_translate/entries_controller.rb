@@ -1,5 +1,5 @@
 module ActiveTranslate
-  class EntriesController < ActionController::Base
+  class EntriesController < ApplicationController
     skip_before_action :verify_authenticity_token, only: [ :create ]
 
     def create

@@ -7,7 +7,7 @@
   <%= entry.translated_text || entry.original_text %>
 
   <% if Rails.env.development? %>
-    <span class="at-controls" style="display:none;">
+    <span class="at-controls">
       <button data-action="click->at-node#verify">✓</button>
       <button data-action="click->at-node#ignore">✕</button>
     </span>
