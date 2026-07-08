@@ -1,6 +1,6 @@
 module ActiveTranslate
   class EntriesController < ActionController::Base
-    skip_before_action :verify_authenticity_token
+    skip_before_action :verify_authenticity_token, only: [ :create ]
 
     def create
       requested_locale = params[:locale]&.to_sym

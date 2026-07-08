@@ -1,6 +1,8 @@
 require "active_translate/version"
 require "active_translate/engine"
 require "active_translate/configuration"
+require "active_translate/ai_adapter"
+require "active_translate/ai_adapters/openai"
 
 module ActiveTranslate
   @snapshot = {}

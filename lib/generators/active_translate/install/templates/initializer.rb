@@ -7,4 +7,8 @@ ActiveTranslate.configure do |config|
 
   # The AI model used for auto-translation
   config.ai_model = "gpt-4o"
+
+  # Adapter class for AI translation (default: ActiveTranslate::AiAdapters::Openai)
+  # Set ENV["OPENAI_API_KEY"] to use OpenAI. Swap to a custom adapter here.
+  # config.ai_adapter_class = ActiveTranslate::AiAdapters::Openai
 end
